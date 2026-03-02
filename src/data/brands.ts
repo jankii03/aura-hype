@@ -62,3 +62,41 @@ export const carterasBrands = [
 	{ name: "Givenchy", path: "/brands/givenchy", category: "Carteras" },
 	{ name: "Coach", path: "/brands/coach", category: "Carteras" },
 ];
+
+export const cadenasBrands = [
+	{ name: "Gucci", path: "/brands/gucci", category: "Cadenas" },
+	{ name: "Prada", path: "/brands/prada", category: "Cadenas" },
+	{ name: "Louis Vuitton", path: "/brands/louis-vuitton", category: "Cadenas" },
+	{ name: "Hermes Paris", path: "/brands/hermes-paris", category: "Cadenas" },
+	{ name: "Versace", path: "/brands/versace", category: "Cadenas" },
+	{ name: "Chanel", path: "/brands/chanel", category: "Cadenas" },
+	{ name: "Dior", path: "/brands/dior", category: "Cadenas" },
+	{ name: "Fendi", path: "/brands/fendi", category: "Cadenas" },
+	{ name: "Balenciaga", path: "/brands/balenciaga", category: "Cadenas" },
+	{ name: "YSL", path: "/brands/ysl", category: "Cadenas" },
+	{ name: "Givenchy", path: "/brands/givenchy", category: "Cadenas" },
+];
+
+export const pulserasBrands = [
+	{ name: "Gucci", path: "/brands/gucci", category: "Pulseras" },
+	{ name: "Prada", path: "/brands/prada", category: "Pulseras" },
+	{ name: "Louis Vuitton", path: "/brands/louis-vuitton", category: "Pulseras" },
+	{ name: "Hermes Paris", path: "/brands/hermes-paris", category: "Pulseras" },
+	{ name: "Versace", path: "/brands/versace", category: "Pulseras" },
+	{ name: "Chanel", path: "/brands/chanel", category: "Pulseras" },
+	{ name: "Dior", path: "/brands/dior", category: "Pulseras" },
+	{ name: "Fendi", path: "/brands/fendi", category: "Pulseras" },
+	{ name: "Balenciaga", path: "/brands/balenciaga", category: "Pulseras" },
+	{ name: "Cartier", path: "/brands/cartier", category: "Pulseras" },
+];
+
+export const perfumesBrands = [
+	{ name: "Gucci", path: "/brands/gucci", category: "Perfumes" },
+	{ name: "Prada", path: "/brands/prada", category: "Perfumes" },
+	{ name: "Versace", path: "/brands/versace", category: "Perfumes" },
+	{ name: "Chanel", path: "/brands/chanel", category: "Perfumes" },
+	{ name: "Dior", path: "/brands/dior", category: "Perfumes" },
+	{ name: "Givenchy", path: "/brands/givenchy", category: "Perfumes" },
+	{ name: "YSL", path: "/brands/ysl", category: "Perfumes" },
+	{ name: "Dolce & Gabbana", path: "/brands/dolce-gabana", category: "Perfumes" },
+];

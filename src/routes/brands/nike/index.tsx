@@ -2,7 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ChevronDown, ChevronLeft, Menu, Search, SlidersHorizontal, X } from "lucide-react";
 import { useEffect, useState } from "react";
-import { luxuryBrands, sneakerBrands, estiloUrbanoBrands, gorrasBrands, accesoriosBrands, carterasBrands } from "@/data/brands";
+import { luxuryBrands, sneakerBrands, estiloUrbanoBrands, gorrasBrands, accesoriosBrands, carterasBrands, cadenasBrands, pulserasBrands, perfumesBrands } from "@/data/brands";
 import { useSearch } from "@/components/SearchModal";
 import { FilterPanel } from "@/components/FilterPanel";
 import { useTRPC } from "@/integrations/trpc/react";
@@ -34,6 +34,9 @@ function NikePage() {
 	const [isMenuOpen, setIsMenuOpen] = useState(false);
 	const [isFilterOpen, setIsFilterOpen] = useState(false);
 	const [isCarterasOpen, setIsCarterasOpen] = useState(true);
+	const [isCadenasOpen, setIsCadenasOpen] = useState(true);
+	const [isPulserasOpen, setIsPulserasOpen] = useState(true);
+	const [isPerfumesOpen, setIsPerfumesOpen] = useState(true);
 	const [isHeaderVisible, setIsHeaderVisible] = useState(true);
 	const [lastScrollY, setLastScrollY] = useState(0);
 
@@ -158,6 +161,63 @@ function NikePage() {
 												{carterasBrands.map((brand) => (
 													<li key={brand.path}>
 														<a href={`${brand.path}?category=Carteras`} className="block hover:text-blue-600 transition-colors text-sm" onClick={() => setIsMenuOpen(false)}>{brand.name}</a>
+													</li>
+												))}
+											</ul>
+										)}
+									</li>
+									<li>
+										<button
+											onClick={() => setIsCadenasOpen(!isCadenasOpen)}
+											className="w-full flex items-center justify-between hover:text-blue-600 transition-colors uppercase text-sm font-medium py-1"
+											type="button"
+										>
+											<span>Cadenas</span>
+											<ChevronDown className={`w-4 h-4 transition-transform ${isCadenasOpen ? "rotate-180" : ""}`} />
+										</button>
+										{isCadenasOpen && (
+											<ul className="mt-2 ml-4 space-y-2 border-l-2 border-gray-200 pl-3">
+												{cadenasBrands.map((brand) => (
+													<li key={brand.path}>
+														<a href={`${brand.path}?category=Cadenas`} className="block hover:text-blue-600 transition-colors text-sm" onClick={() => setIsMenuOpen(false)}>{brand.name}</a>
+													</li>
+												))}
+											</ul>
+										)}
+									</li>
+									<li>
+										<button
+											onClick={() => setIsPulserasOpen(!isPulserasOpen)}
+											className="w-full flex items-center justify-between hover:text-blue-600 transition-colors uppercase text-sm font-medium py-1"
+											type="button"
+										>
+											<span>Pulseras</span>
+											<ChevronDown className={`w-4 h-4 transition-transform ${isPulserasOpen ? "rotate-180" : ""}`} />
+										</button>
+										{isPulserasOpen && (
+											<ul className="mt-2 ml-4 space-y-2 border-l-2 border-gray-200 pl-3">
+												{pulserasBrands.map((brand) => (
+													<li key={brand.path}>
+														<a href={`${brand.path}?category=Pulseras`} className="block hover:text-blue-600 transition-colors text-sm" onClick={() => setIsMenuOpen(false)}>{brand.name}</a>
+													</li>
+												))}
+											</ul>
+										)}
+									</li>
+									<li>
+										<button
+											onClick={() => setIsPerfumesOpen(!isPerfumesOpen)}
+											className="w-full flex items-center justify-between hover:text-blue-600 transition-colors uppercase text-sm font-medium py-1"
+											type="button"
+										>
+											<span>Perfumes</span>
+											<ChevronDown className={`w-4 h-4 transition-transform ${isPerfumesOpen ? "rotate-180" : ""}`} />
+										</button>
+										{isPerfumesOpen && (
+											<ul className="mt-2 ml-4 space-y-2 border-l-2 border-gray-200 pl-3">
+												{perfumesBrands.map((brand) => (
+													<li key={brand.path}>
+														<a href={`${brand.path}?category=Perfumes`} className="block hover:text-blue-600 transition-colors text-sm" onClick={() => setIsMenuOpen(false)}>{brand.name}</a>
 													</li>
 												))}
 											</ul>

@@ -2,7 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ChevronDown, ChevronLeft, Menu, Search, SlidersHorizontal, X } from "lucide-react";
 import { useEffect, useState } from "react";
-import { luxuryBrands, sneakerBrands, estiloUrbanoBrands, gorrasBrands, accesoriosBrands, carterasBrands } from "@/data/brands";
+import { luxuryBrands, sneakerBrands, estiloUrbanoBrands, gorrasBrands, accesoriosBrands, carterasBrands, cadenasBrands, pulserasBrands, perfumesBrands } from "@/data/brands";
 import { useSearch } from "@/components/SearchModal";
 import { FilterPanel } from "@/components/FilterPanel";
 import { useTRPC } from "@/integrations/trpc/react";
@@ -35,6 +35,9 @@ function GivenchyPage() {
 	const [lastScrollY, setLastScrollY] = useState(0);
 	const [isFilterOpen, setIsFilterOpen] = useState(false);
 	const [isCarterasOpen, setIsCarterasOpen] = useState(true);
+	const [isCadenasOpen, setIsCadenasOpen] = useState(true);
+	const [isPulserasOpen, setIsPulserasOpen] = useState(true);
+	const [isPerfumesOpen, setIsPerfumesOpen] = useState(true);
 	// Read category from URL query parameter
 	const urlParams = new URLSearchParams(window.location.search);
 	const urlCategory = urlParams.get('category');
