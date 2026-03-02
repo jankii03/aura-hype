@@ -23,6 +23,7 @@ export interface ProductFormData {
 	brand: string;
 	category: string;
 	gender: string;
+	calidad: string;
 	description: string;
 	tags: string[];
 	extraImages: string[];
@@ -37,6 +38,7 @@ interface ProductFormProps {
 
 const categories = ["Sneakers", "Correr", "Volleyball", "Baloncesto", "Soccer", "Carteras", "Cadenas", "Pulseras", "Perfumes"];
 const genders = ["Hombre", "Mujer"];
+const calidades = ["Buena", "Exelente", "Original"];
 
 export function ProductForm({
 	initialData,
@@ -52,6 +54,7 @@ export function ProductForm({
 			brand: "",
 			category: "",
 			gender: "",
+			calidad: "",
 			description: "",
 			tags: [],
 			extraImages: [],
@@ -242,6 +245,27 @@ export function ProductForm({
 									{genders.map((gender) => (
 										<SelectItem key={gender} value={gender}>
 											{gender}
+										</SelectItem>
+									))}
+								</SelectContent>
+							</Select>
+						</div>
+
+						<div className="space-y-2">
+							<Label htmlFor="calidad">Calidad</Label>
+							<Select
+								value={formData.calidad}
+								onValueChange={(value) => handleSelectChange("calidad", value)}
+							>
+								<SelectTrigger>
+									<SelectValue placeholder="Select calidad" />
+								</SelectTrigger>
+								<SelectContent>
+									{calidades.map((calidad) => (
+										<SelectItem key={calidad} value={calidad}>
+											{calidad === "Buena" && "Buena (60/100)"}
+											{calidad === "Exelente" && "Exelente (80/100)"}
+											{calidad === "Original" && "Original (100/100)"}
 										</SelectItem>
 									))}
 								</SelectContent>

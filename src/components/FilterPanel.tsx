@@ -8,17 +8,24 @@ interface FilterPanelProps {
 	filters: {
 		category: string | null;
 		gender: string | null;
+		calidad: string | null;
 		tags: string[];
 	};
 	onFilterChange: (filters: {
 		category: string | null;
 		gender: string | null;
+		calidad: string | null;
 		tags: string[];
 	}) => void;
 }
 
 const categories = ["Sneakers", "Correr", "Volleyball", "Baloncesto", "Soccer", "Carteras", "Cadenas", "Pulseras", "Perfumes"];
 const genders = ["Hombre", "Mujer"];
+const calidades = [
+	{ value: "Buena", label: "Buena (60/100)" },
+	{ value: "Exelente", label: "Exelente (80/100)" },
+	{ value: "Original", label: "Original (100/100)" },
+];
 
 export function FilterPanel({
 	isOpen,
@@ -39,6 +46,7 @@ export function FilterPanel({
 		onFilterChange({
 			category: null,
 			gender: null,
+			calidad: null,
 			tags: [],
 		});
 	};
@@ -46,6 +54,7 @@ export function FilterPanel({
 	const hasActiveFilters =
 		filters.category !== null ||
 		filters.gender !== null ||
+		filters.calidad !== null ||
 		filters.tags.length > 0;
 
 	return (
@@ -113,6 +122,46 @@ export function FilterPanel({
 											type="button"
 										>
 											{gender}
+										</button>
+									))}
+								</div>
+							</div>
+
+							{/* Calidad Filter */}
+							<div>
+								<h3 className="text-sm font-bold mb-3 uppercase tracking-wide text-gray-700">
+									Calidad
+								</h3>
+								<div className="flex flex-col gap-2">
+									<button
+										onClick={() =>
+											onFilterChange({ ...filters, calidad: null })
+										}
+										className={cn(
+											"px-4 py-2 rounded-lg font-semibold text-sm text-left transition-colors",
+											filters.calidad === null
+												? "bg-black text-white"
+												: "bg-gray-100 text-gray-700 hover:bg-gray-200",
+										)}
+										type="button"
+									>
+										Todas
+									</button>
+									{calidades.map((calidad) => (
+										<button
+											key={calidad.value}
+											onClick={() =>
+												onFilterChange({ ...filters, calidad: calidad.value })
+											}
+											className={cn(
+												"px-4 py-2 rounded-lg font-semibold text-sm text-left transition-colors",
+												filters.calidad === calidad.value
+													? "bg-black text-white"
+													: "bg-gray-100 text-gray-700 hover:bg-gray-200",
+											)}
+											type="button"
+										>
+											{calidad.label}
 										</button>
 									))}
 								</div>

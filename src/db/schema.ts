@@ -17,6 +17,7 @@ export const products = sqliteTable("Product", {
 	brand: text("brand").notNull(),
 	category: text("category"),
 	gender: text("gender"), // "Hombre", "Mujer", or null for unisex
+	calidad: text("calidad"), // "Buena", "Exelente", "Original"
 	description: text("description"),
 	tags: text("tags", { mode: "json" }).$type<string[]>(),
 	createdAt: integer("createdAt", { mode: "timestamp" }).default(

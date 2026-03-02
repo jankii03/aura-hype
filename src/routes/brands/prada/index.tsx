@@ -42,6 +42,7 @@ function PradaPage() {
 	const [filters, setFilters] = useState({
 		category: urlCategory as string | null,
 		gender: null as string | null,
+		calidad: null as string | null,
 		tags: [] as string[],
 	});
 	const { openSearch } = useSearch();
@@ -53,6 +54,7 @@ function PradaPage() {
 			...(filters.gender && { gender: filters.gender }),
 			...(filters.category && { category: filters.category }),
 			...(filters.tags.length > 0 && { tags: filters.tags }),
+			...(filters.calidad && { calidad: filters.calidad }),
 			// Exclude Carteras products unless specifically filtering for them
 			...(!filters.category && { excludeCategory: "Carteras" }),
 		}),
@@ -76,6 +78,7 @@ function PradaPage() {
 	const hasActiveFilters =
 		filters.category !== null ||
 		filters.gender !== null ||
+		filters.calidad !== null ||
 		filters.tags.length > 0;
 
 	return (

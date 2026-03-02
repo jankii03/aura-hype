@@ -16,6 +16,7 @@ export const productsRouter = {
 					brand: z.string().optional(),
 					gender: z.string().optional(),
 					category: z.string().optional(),
+					calidad: z.string().optional(),
 					excludeCategory: z.string().optional(),
 					search: z.string().optional(),
 					tag: z.string().optional(),
@@ -36,6 +37,9 @@ export const productsRouter = {
 			}
 			if (input?.category) {
 				conditions.push(eq(schema.products.category, input.category));
+			}
+			if (input?.calidad) {
+				conditions.push(eq(schema.products.calidad, input.calidad));
 			}
 			if (input?.excludeCategory) {
 				// Only exclude Carteras from regular displays
@@ -94,6 +98,7 @@ export const productsRouter = {
 				brand: z.string().min(1),
 				category: z.string().optional(),
 				gender: z.string().optional(),
+				calidad: z.string().optional(),
 				description: z.string().optional(),
 				tags: tagsSchema,
 				extraImages: z.array(z.string()).optional(),
@@ -140,6 +145,7 @@ export const productsRouter = {
 				brand: z.string().min(1),
 				category: z.string().optional(),
 				gender: z.string().optional(),
+				calidad: z.string().optional(),
 				description: z.string().optional(),
 				tags: tagsSchema,
 				extraImages: z.array(z.string()).optional(),

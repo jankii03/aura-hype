@@ -7,6 +7,7 @@ CREATE TABLE IF NOT EXISTS Product (
     brand TEXT NOT NULL,
     category TEXT,
     gender TEXT,
+    calidad TEXT,
     description TEXT,
     tags TEXT,
     createdAt DATETIME DEFAULT CURRENT_TIMESTAMP
