@@ -34,6 +34,7 @@ function NewProductPage() {
 			brand: data.brand,
 			category: data.category || undefined,
 			gender: data.gender || undefined,
+			calidad: data.calidad || undefined,
 			description: data.description || undefined,
 			tags: data.tags.length > 0 ? data.tags : undefined,
 			extraImages: data.extraImages.length > 0 ? data.extraImages : undefined,
