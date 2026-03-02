@@ -38,9 +38,8 @@ export const productsRouter = {
 				conditions.push(eq(schema.products.category, input.category));
 			}
 			if (input?.excludeCategory) {
-				// Exclude special accessory categories (Carteras, Cadenas, Pulseras, Perfumes)
-				const specialCategories = ["Carteras", "Cadenas", "Pulseras", "Perfumes"];
-				conditions.push(sql`(${schema.products.category} IS NULL OR ${schema.products.category} NOT IN (${sql.join(specialCategories.map(c => sql`${c}`), sql`, `)}))`);
+				// Only exclude Carteras from regular displays
+				conditions.push(sql`(${schema.products.category} IS NULL OR ${schema.products.category} != ${input.excludeCategory})`);
 			}
 			if (input?.search) {
 				conditions.push(like(schema.products.name, `%${input.search}%`));
