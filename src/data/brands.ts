@@ -47,3 +47,18 @@ export const accesoriosBrands = [
 	{ name: "Pantallas", path: "/brands/pantallas" },
 	{ name: "Medias", path: "/brands/medias" },
 ];
+
+export const carterasBrands = [
+	{ name: "Gucci", path: "/brands/gucci" },
+	{ name: "Prada", path: "/brands/prada" },
+	{ name: "Louis Vuitton", path: "/brands/louis-vuitton" },
+	{ name: "Hermes Paris", path: "/brands/hermes-paris" },
+	{ name: "Versace", path: "/brands/versace" },
+	{ name: "Chanel", path: "/brands/chanel" },
+	{ name: "Dior", path: "/brands/dior" },
+	{ name: "Fendi", path: "/brands/fendi" },
+	{ name: "Balenciaga", path: "/brands/balenciaga" },
+	{ name: "YSL", path: "/brands/ysl" },
+	{ name: "Givenchy", path: "/brands/givenchy" },
+	{ name: "Coach", path: "/brands/coach" },
+];

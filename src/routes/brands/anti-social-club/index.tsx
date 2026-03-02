@@ -1,8 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ChevronLeft, Menu, Search, SlidersHorizontal, X } from "lucide-react";
+import { ChevronDown, ChevronLeft, Menu, Search, SlidersHorizontal, X } from "lucide-react";
 import { useEffect, useState } from "react";
-import { luxuryBrands, sneakerBrands, estiloUrbanoBrands, gorrasBrands, accesoriosBrands } from "@/data/brands";
+import { luxuryBrands, sneakerBrands, estiloUrbanoBrands, gorrasBrands, accesoriosBrands, carterasBrands } from "@/data/brands";
 import { useSearch } from "@/components/SearchModal";
 import { FilterPanel } from "@/components/FilterPanel";
 import { useTRPC } from "@/integrations/trpc/react";
@@ -34,6 +34,7 @@ function AntiSocialClubPage() {
 	const [isHeaderVisible, setIsHeaderVisible] = useState(true);
 	const [lastScrollY, setLastScrollY] = useState(0);
 	const [isFilterOpen, setIsFilterOpen] = useState(false);
+	const [isCarterasOpen, setIsCarterasOpen] = useState(false);
 	const [filters, setFilters] = useState({
 		category: null as string | null,
 		gender: null as string | null,
@@ -135,6 +136,25 @@ function AntiSocialClubPage() {
 											<Link to={brand.path} className="block hover:text-blue-600 transition-colors uppercase text-sm" onClick={() => setIsMenuOpen(false)}>{brand.name}</Link>
 										</li>
 									))}
+									<li>
+										<button
+											onClick={() => setIsCarterasOpen(!isCarterasOpen)}
+											className="w-full flex items-center justify-between hover:text-blue-600 transition-colors uppercase text-sm font-medium py-1"
+											type="button"
+										>
+											<span>Carteras</span>
+											<ChevronDown className={`w-4 h-4 transition-transform ${isCarterasOpen ? "rotate-180" : ""}`} />
+										</button>
+										{isCarterasOpen && (
+											<ul className="mt-2 ml-4 space-y-2 border-l-2 border-gray-200 pl-3">
+												{carterasBrands.map((brand) => (
+													<li key={brand.path}>
+														<Link to={brand.path} className="block hover:text-blue-600 transition-colors text-sm" onClick={() => setIsMenuOpen(false)}>{brand.name}</Link>
+													</li>
+												))}
+											</ul>
+										)}
+									</li>
 								</ul>
 							</div>
 						</div>
