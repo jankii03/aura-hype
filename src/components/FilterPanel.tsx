@@ -1,6 +1,7 @@
 import { Check, SlidersHorizontal, X } from "lucide-react";
 import { productTags } from "@/data/tags";
 import { cn } from "@/lib/utils";
+import { useState } from "react";
 
 interface FilterPanelProps {
 	isOpen: boolean;
@@ -9,12 +10,14 @@ interface FilterPanelProps {
 		category: string | null;
 		gender: string | null;
 		calidad: string | null;
+		priceMax: number | null;
 		tags: string[];
 	};
 	onFilterChange: (filters: {
 		category: string | null;
 		gender: string | null;
 		calidad: string | null;
+		priceMax: number | null;
 		tags: string[];
 	}) => void;
 }
@@ -33,6 +36,8 @@ export function FilterPanel({
 	filters,
 	onFilterChange,
 }: FilterPanelProps) {
+	const [sliderValue, setSliderValue] = useState(filters.priceMax ?? 300);
+
 	const toggleTag = (tagValue: string) => {
 		onFilterChange({
 			...filters,
@@ -42,11 +47,21 @@ export function FilterPanel({
 		});
 	};
 
+	const handlePriceChange = (value: number) => {
+		setSliderValue(value);
+		onFilterChange({
+			...filters,
+			priceMax: value === 300 ? null : value,
+		});
+	};
+
 	const clearAllFilters = () => {
+		setSliderValue(300);
 		onFilterChange({
 			category: null,
 			gender: null,
 			calidad: null,
+			priceMax: null,
 			tags: [],
 		});
 	};
@@ -55,6 +70,7 @@ export function FilterPanel({
 		filters.category !== null ||
 		filters.gender !== null ||
 		filters.calidad !== null ||
+		filters.priceMax !== null ||
 		filters.tags.length > 0;
 
 	return (
@@ -164,6 +180,39 @@ export function FilterPanel({
 											{calidad.label}
 										</button>
 									))}
+								</div>
+							</div>
+
+							{/* Price Slider */}
+							<div>
+								<h3 className="text-sm font-bold mb-3 uppercase tracking-wide text-gray-700">
+									Precio Máximo
+								</h3>
+								<div className="space-y-3">
+									<div className="flex items-center justify-between">
+										<span className="text-sm font-semibold text-gray-900">
+											$0
+										</span>
+										<span className="text-lg font-bold text-blue-600">
+											{sliderValue >= 300 ? "$300+" : `$${sliderValue}`}
+										</span>
+									</div>
+									<input
+										type="range"
+										min="0"
+										max="300"
+										step="10"
+										value={sliderValue}
+										onChange={(e) => handlePriceChange(Number(e.target.value))}
+										className="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-blue-600"
+									/>
+									<div className="flex justify-between text-xs text-gray-500">
+										<span>$0</span>
+										<span>$75</span>
+										<span>$150</span>
+										<span>$225</span>
+										<span>$300+</span>
+									</div>
 								</div>
 							</div>
 

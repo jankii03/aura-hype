@@ -1,9 +1,10 @@
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ChevronLeft, Menu, Search, X } from "lucide-react";
+import { ChevronDown, ChevronLeft, Menu, Search, SlidersHorizontal, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { luxuryBrands, sneakerBrands, estiloUrbanoBrands, gorrasBrands, accesoriosBrands, carterasBrands } from "@/data/brands";
 import { useSearch } from "@/components/SearchModal";
+import { FilterPanel } from "@/components/FilterPanel";
 import { useTRPC } from "@/integrations/trpc/react";
 import { isCloudflare } from "@/integrations/tanstack-query/root-provider";
 import { getImageUrl } from "@/lib/utils";
@@ -30,14 +31,28 @@ export const Route = createFileRoute("/cadenas")({
 
 function CadenasPage() {
 	const [isMenuOpen, setIsMenuOpen] = useState(false);
+	const [isFilterOpen, setIsFilterOpen] = useState(false);
 	const [isHeaderVisible, setIsHeaderVisible] = useState(true);
 	const [isCarterasOpen, setIsCarterasOpen] = useState(true);
 	const [lastScrollY, setLastScrollY] = useState(0);
+	const [filters, setFilters] = useState({
+		category: "Cadenas" as string | null,
+		gender: null as string | null,
+		calidad: null as string | null,
+		priceMax: null as number | null,
+		tags: [] as string[],
+	});
 	const { openSearch } = useSearch();
 	const trpc = useTRPC();
 
 	const { data } = useQuery(
-		trpc.products.list.queryOptions({ category: "Cadenas" }),
+		trpc.products.list.queryOptions({
+			category: "Cadenas",
+			...(filters.gender && { gender: filters.gender }),
+			...(filters.calidad && { calidad: filters.calidad }),
+			...(filters.priceMax !== null && { priceMax: filters.priceMax }),
+			...(filters.tags.length > 0 && { tags: filters.tags }),
+		}),
 	);
 	const products = (data ?? []) as Product[];
 
@@ -55,8 +70,20 @@ function CadenasPage() {
 		return () => window.removeEventListener("scroll", handleScroll);
 	}, [lastScrollY]);
 
+	const hasActiveFilters =
+		filters.gender !== null ||
+		filters.calidad !== null ||
+		filters.priceMax !== null ||
+		filters.tags.length > 0;
+
 	return (
 		<div className="min-h-screen text-white relative">
+			<FilterPanel
+				isOpen={isFilterOpen}
+				onClose={() => setIsFilterOpen(false)}
+				filters={filters}
+				onFilterChange={setFilters}
+			/>
 			{isMenuOpen && (
 				<div className="fixed inset-0 bg-black/50 z-[9999]" onClick={() => setIsMenuOpen(false)}>
 					<div className="absolute left-0 top-0 h-full w-80 bg-white text-black overflow-y-auto shadow-2xl" onClick={(e) => e.stopPropagation()}>
@@ -122,7 +149,7 @@ function CadenasPage() {
 											type="button"
 										>
 											<span>Carteras</span>
-											<svg className={`w-4 h-4 transition-transform ${isCarterasOpen ? "rotate-180" : ""}`} fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" /></svg>
+											<ChevronDown className={`w-4 h-4 transition-transform ${isCarterasOpen ? "rotate-180" : ""}`} />
 										</button>
 										{isCarterasOpen && (
 											<ul className="mt-2 ml-4 space-y-2 border-l-2 border-gray-200 pl-3">
@@ -144,10 +171,22 @@ function CadenasPage() {
 			<div className="absolute inset-0 bg-cover bg-center bg-no-repeat z-0" style={{ backgroundImage: "url(/aura-hype-web-background.png)" }} />
 			<div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/70 to-black z-0" />
 
-			<header className={`fixed top-0 left-0 right-0 z-50 flex items-center justify-start gap-6 px-6 py-6 bg-black/30 backdrop-blur-sm transition-transform duration-300 ${isHeaderVisible ? "translate-y-0" : "-translate-y-full"}`}>
-				<button onClick={() => setIsMenuOpen(true)} className="hover:text-blue-400 transition-colors" type="button"><Menu className="w-6 h-6" /></button>
-				<Link to="/" className="hover:text-blue-400 transition-colors"><ChevronLeft className="w-6 h-6" /></Link>
-				<button onClick={openSearch} className="hover:text-blue-400 transition-colors" type="button"><Search className="w-6 h-6" /></button>
+			<header className={`fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 py-6 bg-black/30 backdrop-blur-sm transition-transform duration-300 ${isHeaderVisible ? "translate-y-0" : "-translate-y-full"}`}>
+				<div className="flex items-center gap-6">
+					<button onClick={() => setIsMenuOpen(true)} className="hover:text-blue-400 transition-colors" type="button"><Menu className="w-6 h-6" /></button>
+					<Link to="/" className="hover:text-blue-400 transition-colors"><ChevronLeft className="w-6 h-6" /></Link>
+					<button onClick={openSearch} className="hover:text-blue-400 transition-colors" type="button"><Search className="w-6 h-6" /></button>
+				</div>
+				<button
+					onClick={() => setIsFilterOpen(true)}
+					className="relative hover:text-blue-400 transition-colors"
+					type="button"
+				>
+					<SlidersHorizontal className="w-6 h-6" />
+					{hasActiveFilters && (
+						<span className="absolute -top-1 -right-1 w-3 h-3 bg-blue-500 rounded-full" />
+					)}
+				</button>
 			</header>
 
 			<main className="relative z-10 container mx-auto px-6 py-12 pt-28">

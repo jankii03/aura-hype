@@ -17,6 +17,7 @@ export const productsRouter = {
 					gender: z.string().optional(),
 					category: z.string().optional(),
 					calidad: z.string().optional(),
+					priceMax: z.number().optional(),
 					excludeCategory: z.string().optional(),
 					search: z.string().optional(),
 					tag: z.string().optional(),
@@ -40,6 +41,13 @@ export const productsRouter = {
 			}
 			if (input?.calidad) {
 				conditions.push(eq(schema.products.calidad, input.calidad));
+			}
+			if (input?.priceMax !== undefined && input?.priceMax !== null) {
+				// Extract numeric value from price string (e.g., "$150" -> 150)
+				// Handle formats like "$150", "$150.00", "150", etc.
+				conditions.push(
+					sql`CAST(REPLACE(REPLACE(REPLACE(${schema.products.price}, '$', ''), ',', ''), ' ', '') AS REAL) <= ${input.priceMax}`,
+				);
 			}
 			if (input?.excludeCategory) {
 				// Only exclude Carteras from regular displays
