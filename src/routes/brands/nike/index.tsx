@@ -33,7 +33,7 @@ export const Route = createFileRoute("/brands/nike/")({
 function NikePage() {
 	const [isMenuOpen, setIsMenuOpen] = useState(false);
 	const [isFilterOpen, setIsFilterOpen] = useState(false);
-	const [isCarterasOpen, setIsCarterasOpen] = useState(false);
+	const [isCarterasOpen, setIsCarterasOpen] = useState(true);
 	const [isHeaderVisible, setIsHeaderVisible] = useState(true);
 	const [lastScrollY, setLastScrollY] = useState(0);
 	const [filters, setFilters] = useState({

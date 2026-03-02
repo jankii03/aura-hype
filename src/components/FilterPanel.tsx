@@ -17,7 +17,7 @@ interface FilterPanelProps {
 	}) => void;
 }
 
-const categories = ["Sneakers", "Correr", "Volleyball", "Baloncesto", "Soccer"];
+const categories = ["Sneakers", "Correr", "Volleyball", "Baloncesto", "Soccer", "Carteras"];
 const genders = ["Hombre", "Mujer"];
 
 export function FilterPanel({

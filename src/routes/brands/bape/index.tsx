@@ -35,7 +35,7 @@ function BapePage() {
 	const [isHeaderVisible, setIsHeaderVisible] = useState(true);
 	const [lastScrollY, setLastScrollY] = useState(0);
 	const [isFilterOpen, setIsFilterOpen] = useState(false);
-	const [isCarterasOpen, setIsCarterasOpen] = useState(false);
+	const [isCarterasOpen, setIsCarterasOpen] = useState(true);
 	const [filters, setFilters] = useState({
 		category: null as string | null,
 		gender: null as string | null,

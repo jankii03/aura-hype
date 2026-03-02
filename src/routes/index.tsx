@@ -37,7 +37,7 @@ export const Route = createFileRoute("/")({
 
 function App() {
 	const [isMenuOpen, setIsMenuOpen] = useState(false);
-	const [isCarterasOpen, setIsCarterasOpen] = useState(false);
+	const [isCarterasOpen, setIsCarterasOpen] = useState(true);
 	const carouselRefs = useRef<{ [key: number]: HTMLDivElement | null }>({});
 	const { openSearch } = useSearch();
 	const trpc = useTRPC();
