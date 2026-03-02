@@ -58,12 +58,16 @@ function App() {
 	}, []);
 
 	// Group products by brand (limited to 5 per brand for homepage)
+	// Exclude Carteras products from main display
 	const brands = useMemo(() => {
 		if (products.length === 0) return [];
 
 		const brandMap = new Map<string, Product[]>();
 
 		for (const product of products) {
+			// Skip products with category "Carteras" - they only show in Carteras menu
+			if (product.category === "Carteras") continue;
+
 			const existing = brandMap.get(product.brand);
 			if (existing) {
 				existing.push(product);

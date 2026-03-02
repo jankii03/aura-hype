@@ -16,6 +16,7 @@ export const productsRouter = {
 					brand: z.string().optional(),
 					gender: z.string().optional(),
 					category: z.string().optional(),
+					excludeCategory: z.string().optional(),
 					search: z.string().optional(),
 					tag: z.string().optional(),
 					tags: z.array(z.string()).optional(),
@@ -35,6 +36,9 @@ export const productsRouter = {
 			}
 			if (input?.category) {
 				conditions.push(eq(schema.products.category, input.category));
+			}
+			if (input?.excludeCategory) {
+				conditions.push(sql`(${schema.products.category} IS NULL OR ${schema.products.category} != ${input.excludeCategory})`);
 			}
 			if (input?.search) {
 				conditions.push(like(schema.products.name, `%${input.search}%`));

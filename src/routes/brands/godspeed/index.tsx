@@ -52,6 +52,8 @@ function GodspeedPage() {
 			...(filters.gender && { gender: filters.gender }),
 			...(filters.category && { category: filters.category }),
 			...(filters.tags.length > 0 && { tags: filters.tags }),
+			// Exclude Carteras products unless specifically filtering for them
+			...(!filters.category && { excludeCategory: "Carteras" }),
 		}),
 	);
 	const products = (data ?? []) as Product[];
