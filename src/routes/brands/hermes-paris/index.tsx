@@ -141,6 +141,10 @@ function HermesParisPage() {
 											<Link to={brand.path} className="block hover:text-blue-600 transition-colors uppercase text-sm" onClick={() => setIsMenuOpen(false)}>{brand.name}</Link>
 										</li>
 									))}
+					<li><Link to="/cadenas" className="block hover:text-blue-600 transition-colors uppercase text-sm" onClick={() => setIsMenuOpen(false)}>Cadenas</Link></li>
+					<li><Link to="/pulseras" className="block hover:text-blue-600 transition-colors uppercase text-sm" onClick={() => setIsMenuOpen(false)}>Pulseras</Link></li>
+					<li><Link to="/perfumes" className="block hover:text-blue-600 transition-colors uppercase text-sm" onClick={() => setIsMenuOpen(false)}>Perfumes</Link></li>
+
 									<li>
 										<button
 											onClick={() => setIsCarterasOpen(!isCarterasOpen)}

@@ -9,6 +9,9 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as PulserasRouteImport } from './routes/pulseras'
+import { Route as PerfumesRouteImport } from './routes/perfumes'
+import { Route as CadenasRouteImport } from './routes/cadenas'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdminIndexRouteImport } from './routes/admin/index'
 import { Route as ProductProductIdRouteImport } from './routes/product.$productId'
@@ -54,6 +57,21 @@ import { Route as ApiR2ImageSplatRouteImport } from './routes/api.r2-image.$'
 import { Route as AdminProductsNewRouteImport } from './routes/admin/products/new'
 import { Route as AdminProductsProductIdRouteImport } from './routes/admin/products/$productId'
 
+const PulserasRoute = PulserasRouteImport.update({
+  id: '/pulseras',
+  path: '/pulseras',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PerfumesRoute = PerfumesRouteImport.update({
+  id: '/perfumes',
+  path: '/perfumes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CadenasRoute = CadenasRouteImport.update({
+  id: '/cadenas',
+  path: '/cadenas',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
@@ -280,6 +298,9 @@ const AdminProductsProductIdRoute = AdminProductsProductIdRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/cadenas': typeof CadenasRoute
+  '/perfumes': typeof PerfumesRoute
+  '/pulseras': typeof PulserasRoute
   '/api/r2-image': typeof ApiR2ImageRouteWithChildren
   '/api/r2-list-images': typeof ApiR2ListImagesRoute
   '/api/r2-upload': typeof ApiR2UploadRoute
@@ -326,6 +347,9 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/cadenas': typeof CadenasRoute
+  '/perfumes': typeof PerfumesRoute
+  '/pulseras': typeof PulserasRoute
   '/api/r2-image': typeof ApiR2ImageRouteWithChildren
   '/api/r2-list-images': typeof ApiR2ListImagesRoute
   '/api/r2-upload': typeof ApiR2UploadRoute
@@ -373,6 +397,9 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/cadenas': typeof CadenasRoute
+  '/perfumes': typeof PerfumesRoute
+  '/pulseras': typeof PulserasRoute
   '/api/r2-image': typeof ApiR2ImageRouteWithChildren
   '/api/r2-list-images': typeof ApiR2ListImagesRoute
   '/api/r2-upload': typeof ApiR2UploadRoute
@@ -421,6 +448,9 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/cadenas'
+    | '/perfumes'
+    | '/pulseras'
     | '/api/r2-image'
     | '/api/r2-list-images'
     | '/api/r2-upload'
@@ -467,6 +497,9 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/cadenas'
+    | '/perfumes'
+    | '/pulseras'
     | '/api/r2-image'
     | '/api/r2-list-images'
     | '/api/r2-upload'
@@ -513,6 +546,9 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/cadenas'
+    | '/perfumes'
+    | '/pulseras'
     | '/api/r2-image'
     | '/api/r2-list-images'
     | '/api/r2-upload'
@@ -560,6 +596,9 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CadenasRoute: typeof CadenasRoute
+  PerfumesRoute: typeof PerfumesRoute
+  PulserasRoute: typeof PulserasRoute
   ApiR2ImageRoute: typeof ApiR2ImageRouteWithChildren
   ApiR2ListImagesRoute: typeof ApiR2ListImagesRoute
   ApiR2UploadRoute: typeof ApiR2UploadRoute
@@ -606,6 +645,27 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/pulseras': {
+      id: '/pulseras'
+      path: '/pulseras'
+      fullPath: '/pulseras'
+      preLoaderRoute: typeof PulserasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/perfumes': {
+      id: '/perfumes'
+      path: '/perfumes'
+      fullPath: '/perfumes'
+      preLoaderRoute: typeof PerfumesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cadenas': {
+      id: '/cadenas'
+      path: '/cadenas'
+      fullPath: '/cadenas'
+      preLoaderRoute: typeof CadenasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -931,6 +991,9 @@ const ApiR2ImageRouteWithChildren = ApiR2ImageRoute._addFileChildren(
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CadenasRoute: CadenasRoute,
+  PerfumesRoute: PerfumesRoute,
+  PulserasRoute: PulserasRoute,
   ApiR2ImageRoute: ApiR2ImageRouteWithChildren,
   ApiR2ListImagesRoute: ApiR2ListImagesRoute,
   ApiR2UploadRoute: ApiR2UploadRoute,
