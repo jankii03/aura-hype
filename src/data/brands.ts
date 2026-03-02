@@ -49,16 +49,16 @@ export const accesoriosBrands = [
 ];
 
 export const carterasBrands = [
-	{ name: "Gucci", path: "/brands/gucci" },
-	{ name: "Prada", path: "/brands/prada" },
-	{ name: "Louis Vuitton", path: "/brands/louis-vuitton" },
-	{ name: "Hermes Paris", path: "/brands/hermes-paris" },
-	{ name: "Versace", path: "/brands/versace" },
-	{ name: "Chanel", path: "/brands/chanel" },
-	{ name: "Dior", path: "/brands/dior" },
-	{ name: "Fendi", path: "/brands/fendi" },
-	{ name: "Balenciaga", path: "/brands/balenciaga" },
-	{ name: "YSL", path: "/brands/ysl" },
-	{ name: "Givenchy", path: "/brands/givenchy" },
-	{ name: "Coach", path: "/brands/coach" },
+	{ name: "Gucci", path: "/brands/gucci", category: "Carteras" },
+	{ name: "Prada", path: "/brands/prada", category: "Carteras" },
+	{ name: "Louis Vuitton", path: "/brands/louis-vuitton", category: "Carteras" },
+	{ name: "Hermes Paris", path: "/brands/hermes-paris", category: "Carteras" },
+	{ name: "Versace", path: "/brands/versace", category: "Carteras" },
+	{ name: "Chanel", path: "/brands/chanel", category: "Carteras" },
+	{ name: "Dior", path: "/brands/dior", category: "Carteras" },
+	{ name: "Fendi", path: "/brands/fendi", category: "Carteras" },
+	{ name: "Balenciaga", path: "/brands/balenciaga", category: "Carteras" },
+	{ name: "YSL", path: "/brands/ysl", category: "Carteras" },
+	{ name: "Givenchy", path: "/brands/givenchy", category: "Carteras" },
+	{ name: "Coach", path: "/brands/coach", category: "Carteras" },
 ];

@@ -229,7 +229,7 @@ function App() {
 											<ul className="mt-2 ml-4 space-y-2 border-l-2 border-gray-200 pl-3">
 												{carterasBrands.map((brand) => (
 													<li key={brand.path}>
-														<Link to={brand.path} className="block hover:text-blue-600 transition-colors text-sm" onClick={() => setIsMenuOpen(false)}>{brand.name}</Link>
+														<a href={`${brand.path}?category=Carteras`} className="block hover:text-blue-600 transition-colors text-sm" onClick={() => setIsMenuOpen(false)}>{brand.name}</a>
 													</li>
 												))}
 											</ul>
