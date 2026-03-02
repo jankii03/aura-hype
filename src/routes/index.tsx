@@ -1,8 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ChevronLeft, ChevronRight, Menu, Search, X } from "lucide-react";
+import { ChevronDown, ChevronLeft, ChevronRight, Menu, Search, X } from "lucide-react";
 import { useMemo, useRef, useState } from "react";
-import { luxuryBrands, sneakerBrands, estiloUrbanoBrands, gorrasBrands, accesoriosBrands } from "../data/brands";
+import { luxuryBrands, sneakerBrands, estiloUrbanoBrands, gorrasBrands, accesoriosBrands, carterasBrands } from "../data/brands";
 import { useSearch } from "@/components/SearchModal";
 import { useTRPC } from "@/integrations/trpc/react";
 import { getImageUrl } from "@/lib/utils";
@@ -37,6 +37,7 @@ export const Route = createFileRoute("/")({
 
 function App() {
 	const [isMenuOpen, setIsMenuOpen] = useState(false);
+	const [isCarterasOpen, setIsCarterasOpen] = useState(false);
 	const carouselRefs = useRef<{ [key: number]: HTMLDivElement | null }>({});
 	const { openSearch } = useSearch();
 	const trpc = useTRPC();
@@ -215,6 +216,25 @@ function App() {
 											</Link>
 										</li>
 									))}
+									<li>
+										<button
+											onClick={() => setIsCarterasOpen(!isCarterasOpen)}
+											className="w-full flex items-center justify-between hover:text-blue-600 transition-colors uppercase text-sm font-medium py-1"
+											type="button"
+										>
+											<span>Carteras</span>
+											<ChevronDown className={`w-4 h-4 transition-transform ${isCarterasOpen ? "rotate-180" : ""}`} />
+										</button>
+										{isCarterasOpen && (
+											<ul className="mt-2 ml-4 space-y-2 border-l-2 border-gray-200 pl-3">
+												{carterasBrands.map((brand) => (
+													<li key={brand.path}>
+														<Link to={brand.path} className="block hover:text-blue-600 transition-colors text-sm" onClick={() => setIsMenuOpen(false)}>{brand.name}</Link>
+													</li>
+												))}
+											</ul>
+										)}
+									</li>
 								</ul>
 							</div>
 						</div>
