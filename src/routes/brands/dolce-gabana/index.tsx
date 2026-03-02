@@ -1,9 +1,10 @@
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ChevronLeft, Menu, Search, X } from "lucide-react";
+import { ChevronLeft, Menu, Search, SlidersHorizontal, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { luxuryBrands, sneakerBrands, estiloUrbanoBrands, gorrasBrands, accesoriosBrands } from "@/data/brands";
 import { useSearch } from "@/components/SearchModal";
+import { FilterPanel } from "@/components/FilterPanel";
 import { useTRPC } from "@/integrations/trpc/react";
 import { isCloudflare } from "@/integrations/tanstack-query/root-provider";
 import { getImageUrl } from "@/lib/utils";
@@ -33,12 +34,22 @@ function DolceGabbanaPage() {
 	const [isMenuOpen, setIsMenuOpen] = useState(false);
 	const [isHeaderVisible, setIsHeaderVisible] = useState(true);
 	const [lastScrollY, setLastScrollY] = useState(0);
-	const [genderFilter, setGenderFilter] = useState<string | null>(null);
+	const [isFilterOpen, setIsFilterOpen] = useState(false);
+	const [filters, setFilters] = useState({
+		category: null as string | null,
+		gender: null as string | null,
+		tags: [] as string[],
+	});
 	const { openSearch } = useSearch();
 	const trpc = useTRPC();
 
 	const { data } = useQuery(
-		trpc.products.list.queryOptions({ brand: "Dolce & Gabbana", ...(genderFilter && { gender: genderFilter }) })
+		trpc.products.list.queryOptions({
+			brand: "Dolce & Gabbana",
+			...(filters.gender && { gender: filters.gender }),
+			...(filters.category && { category: filters.category }),
+			...(filters.tags.length > 0 && { tags: filters.tags }),
+		}),
 	);
 	const products = (data ?? []) as Product[];
 
@@ -56,8 +67,20 @@ function DolceGabbanaPage() {
 		return () => window.removeEventListener("scroll", handleScroll);
 	}, [lastScrollY]);
 
+	const hasActiveFilters =
+		filters.category !== null ||
+		filters.gender !== null ||
+		filters.tags.length > 0;
+
 	return (
 		<div className="min-h-screen text-white relative">
+			<FilterPanel
+				isOpen={isFilterOpen}
+				onClose={() => setIsFilterOpen(false)}
+				filters={filters}
+				onFilterChange={setFilters}
+			/>
+
 			{isMenuOpen && (
 				<div className="fixed inset-0 bg-black/50 z-[9999]" onClick={() => setIsMenuOpen(false)}>
 					<div className="absolute left-0 top-0 h-full w-80 bg-white text-black overflow-y-auto shadow-2xl" onClick={(e) => e.stopPropagation()}>
@@ -123,51 +146,27 @@ function DolceGabbanaPage() {
 			<div className="absolute inset-0 bg-cover bg-center bg-no-repeat z-0" style={{ backgroundImage: "url(/aura-hype-web-background.png)" }} />
 			<div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/70 to-black z-0" />
 
-			<header className={`fixed top-0 left-0 right-0 z-50 flex items-center justify-start gap-6 px-6 py-6 bg-black/30 backdrop-blur-sm transition-transform duration-300 ${isHeaderVisible ? "translate-y-0" : "-translate-y-full"}`}>
-				<button onClick={() => setIsMenuOpen(true)} className="hover:text-blue-400 transition-colors" type="button"><Menu className="w-6 h-6" /></button>
-				<Link to="/" className="hover:text-blue-400 transition-colors"><ChevronLeft className="w-6 h-6" /></Link>
-				<button onClick={openSearch} className="hover:text-blue-400 transition-colors" type="button"><Search className="w-6 h-6" /></button>
+			<header className={`fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 py-6 bg-black/30 backdrop-blur-sm transition-transform duration-300 ${isHeaderVisible ? "translate-y-0" : "-translate-y-full"}`}>
+				<div className="flex items-center gap-6">
+					<button onClick={() => setIsMenuOpen(true)} className="hover:text-blue-400 transition-colors" type="button"><Menu className="w-6 h-6" /></button>
+					<Link to="/" className="hover:text-blue-400 transition-colors"><ChevronLeft className="w-6 h-6" /></Link>
+					<button onClick={openSearch} className="hover:text-blue-400 transition-colors" type="button"><Search className="w-6 h-6" /></button>
+				</div>
+				<button
+					onClick={() => setIsFilterOpen(true)}
+					className="relative hover:text-blue-400 transition-colors"
+					type="button"
+				>
+					<SlidersHorizontal className="w-6 h-6" />
+					{hasActiveFilters && (
+						<span className="absolute -top-1 -right-1 w-3 h-3 bg-blue-500 rounded-full" />
+					)}
+				</button>
 			</header>
 
 			<main className="relative z-10 container mx-auto px-6 py-12 pt-28">
 				<h1 className="text-4xl md:text-6xl font-bold mb-8 uppercase tracking-wider">Dolce & Gabbana</h1>
 
-				{/* Gender Filter */}
-				<div className="flex gap-4 mb-8">
-					<button
-						onClick={() => setGenderFilter(null)}
-						className={`px-4 py-2 rounded-full font-semibold uppercase text-sm tracking-wide transition-colors ${
-							genderFilter === null
-								? "bg-white text-black"
-								: "bg-white/20 text-white hover:bg-white/30"
-						}`}
-						type="button"
-					>
-						Todos
-					</button>
-					<button
-						onClick={() => setGenderFilter("Hombre")}
-						className={`px-4 py-2 rounded-full font-semibold uppercase text-sm tracking-wide transition-colors ${
-							genderFilter === "Hombre"
-								? "bg-white text-black"
-								: "bg-white/20 text-white hover:bg-white/30"
-						}`}
-						type="button"
-					>
-						Hombre
-					</button>
-					<button
-						onClick={() => setGenderFilter("Mujer")}
-						className={`px-4 py-2 rounded-full font-semibold uppercase text-sm tracking-wide transition-colors ${
-							genderFilter === "Mujer"
-								? "bg-white text-black"
-								: "bg-white/20 text-white hover:bg-white/30"
-						}`}
-						type="button"
-					>
-						Mujer
-					</button>
-				</div>
 
 				{products.length === 0 ? (
 					<p className="text-gray-400 text-center py-12">No products available for this brand yet.</p>

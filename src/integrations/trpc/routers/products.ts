@@ -15,8 +15,10 @@ export const productsRouter = {
 				.object({
 					brand: z.string().optional(),
 					gender: z.string().optional(),
+					category: z.string().optional(),
 					search: z.string().optional(),
 					tag: z.string().optional(),
+					tags: z.array(z.string()).optional(),
 				})
 				.optional(),
 		)
@@ -31,14 +33,24 @@ export const productsRouter = {
 			if (input?.gender) {
 				conditions.push(eq(schema.products.gender, input.gender));
 			}
+			if (input?.category) {
+				conditions.push(eq(schema.products.category, input.category));
+			}
 			if (input?.search) {
 				conditions.push(like(schema.products.name, `%${input.search}%`));
 			}
 			if (input?.tag) {
-				// Filter by tag using SQLite JSON functions
+				// Filter by single tag using SQLite JSON functions
 				conditions.push(
-					sql`EXISTS (SELECT 1 FROM json_each(${schema.products.tags}) WHERE value = ${input.tag})`
+					sql`EXISTS (SELECT 1 FROM json_each(${schema.products.tags}) WHERE value = ${input.tag})`,
 				);
+			}
+			if (input?.tags && input.tags.length > 0) {
+				// Filter by multiple tags - product must have at least one of the tags
+				const tagConditions = input.tags.map((tag) =>
+					sql`EXISTS (SELECT 1 FROM json_each(${schema.products.tags}) WHERE value = ${tag})`,
+				);
+				conditions.push(sql`(${sql.join(tagConditions, sql` OR `)})`);
 			}
 
 			// Build query with filters
