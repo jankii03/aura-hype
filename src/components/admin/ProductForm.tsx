@@ -35,7 +35,7 @@ interface ProductFormProps {
 	submitLabel?: string;
 }
 
-const categories = ["Sneakers", "Boots", "Sandals", "Loafers", "Athletic"];
+const categories = ["Sneakers", "Correr", "Volleyball", "Baloncesto", "Soccer"];
 const genders = ["Hombre", "Mujer"];
 
 export function ProductForm({
