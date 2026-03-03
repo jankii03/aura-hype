@@ -22,7 +22,7 @@ interface FilterPanelProps {
 	}) => void;
 }
 
-const categories = ["Sneakers", "Correr", "Volleyball", "Baloncesto", "Soccer", "Carteras", "Cadenas", "Pulseras", "Perfumes"];
+const categories = ["Correr", "Volleyball", "Baloncesto", "Soccer"];
 const genders = ["Hombre", "Mujer"];
 const calidades = [
 	{ value: "Buena", label: "Buena (60/100)" },

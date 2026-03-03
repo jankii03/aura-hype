@@ -9,6 +9,7 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as TiendaRouteImport } from './routes/tienda'
 import { Route as PulserasRouteImport } from './routes/pulseras'
 import { Route as PerfumesRouteImport } from './routes/perfumes'
 import { Route as CadenasRouteImport } from './routes/cadenas'
@@ -57,6 +58,11 @@ import { Route as ApiR2ImageSplatRouteImport } from './routes/api.r2-image.$'
 import { Route as AdminProductsNewRouteImport } from './routes/admin/products/new'
 import { Route as AdminProductsProductIdRouteImport } from './routes/admin/products/$productId'
 
+const TiendaRoute = TiendaRouteImport.update({
+  id: '/tienda',
+  path: '/tienda',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PulserasRoute = PulserasRouteImport.update({
   id: '/pulseras',
   path: '/pulseras',
@@ -301,6 +307,7 @@ export interface FileRoutesByFullPath {
   '/cadenas': typeof CadenasRoute
   '/perfumes': typeof PerfumesRoute
   '/pulseras': typeof PulserasRoute
+  '/tienda': typeof TiendaRoute
   '/api/r2-image': typeof ApiR2ImageRouteWithChildren
   '/api/r2-list-images': typeof ApiR2ListImagesRoute
   '/api/r2-upload': typeof ApiR2UploadRoute
@@ -350,6 +357,7 @@ export interface FileRoutesByTo {
   '/cadenas': typeof CadenasRoute
   '/perfumes': typeof PerfumesRoute
   '/pulseras': typeof PulserasRoute
+  '/tienda': typeof TiendaRoute
   '/api/r2-image': typeof ApiR2ImageRouteWithChildren
   '/api/r2-list-images': typeof ApiR2ListImagesRoute
   '/api/r2-upload': typeof ApiR2UploadRoute
@@ -400,6 +408,7 @@ export interface FileRoutesById {
   '/cadenas': typeof CadenasRoute
   '/perfumes': typeof PerfumesRoute
   '/pulseras': typeof PulserasRoute
+  '/tienda': typeof TiendaRoute
   '/api/r2-image': typeof ApiR2ImageRouteWithChildren
   '/api/r2-list-images': typeof ApiR2ListImagesRoute
   '/api/r2-upload': typeof ApiR2UploadRoute
@@ -451,6 +460,7 @@ export interface FileRouteTypes {
     | '/cadenas'
     | '/perfumes'
     | '/pulseras'
+    | '/tienda'
     | '/api/r2-image'
     | '/api/r2-list-images'
     | '/api/r2-upload'
@@ -500,6 +510,7 @@ export interface FileRouteTypes {
     | '/cadenas'
     | '/perfumes'
     | '/pulseras'
+    | '/tienda'
     | '/api/r2-image'
     | '/api/r2-list-images'
     | '/api/r2-upload'
@@ -549,6 +560,7 @@ export interface FileRouteTypes {
     | '/cadenas'
     | '/perfumes'
     | '/pulseras'
+    | '/tienda'
     | '/api/r2-image'
     | '/api/r2-list-images'
     | '/api/r2-upload'
@@ -599,6 +611,7 @@ export interface RootRouteChildren {
   CadenasRoute: typeof CadenasRoute
   PerfumesRoute: typeof PerfumesRoute
   PulserasRoute: typeof PulserasRoute
+  TiendaRoute: typeof TiendaRoute
   ApiR2ImageRoute: typeof ApiR2ImageRouteWithChildren
   ApiR2ListImagesRoute: typeof ApiR2ListImagesRoute
   ApiR2UploadRoute: typeof ApiR2UploadRoute
@@ -645,6 +658,13 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/tienda': {
+      id: '/tienda'
+      path: '/tienda'
+      fullPath: '/tienda'
+      preLoaderRoute: typeof TiendaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/pulseras': {
       id: '/pulseras'
       path: '/pulseras'
@@ -994,6 +1014,7 @@ const rootRouteChildren: RootRouteChildren = {
   CadenasRoute: CadenasRoute,
   PerfumesRoute: PerfumesRoute,
   PulserasRoute: PulserasRoute,
+  TiendaRoute: TiendaRoute,
   ApiR2ImageRoute: ApiR2ImageRouteWithChildren,
   ApiR2ListImagesRoute: ApiR2ListImagesRoute,
   ApiR2UploadRoute: ApiR2UploadRoute,
