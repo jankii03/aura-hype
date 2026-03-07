@@ -13,3 +13,7 @@ database_id = "a30f05d6-4588-4788-86bc-9cdf11e79d49"
 [[r2_buckets]]
 binding = "IMAGES"
 bucket_name = "aura-hype-listing-images"
+
+# Admin password for authentication
+[vars]
+ADMIN_PASSWORD = "12345"
