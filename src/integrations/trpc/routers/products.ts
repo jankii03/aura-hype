@@ -2,7 +2,7 @@ import type { TRPCRouterRecord } from "@trpc/server";
 import { z } from "zod";
 import { eq, like, desc, and, sql } from "drizzle-orm";
 import { getDb, schema } from "@/db.server";
-import { publicProcedure } from "../init";
+import { publicProcedure, protectedProcedure } from "../init";
 import { tagValues } from "@/data/tags";
 
 // Zod schema for tags validation
@@ -97,7 +97,7 @@ export const productsRouter = {
 			return product ?? null;
 		}),
 
-	create: publicProcedure
+	create: protectedProcedure
 		.input(
 			z.object({
 				name: z.string().min(1),
@@ -143,7 +143,7 @@ export const productsRouter = {
 			});
 		}),
 
-	update: publicProcedure
+	update: protectedProcedure
 		.input(
 			z.object({
 				id: z.number(),
@@ -193,7 +193,7 @@ export const productsRouter = {
 			});
 		}),
 
-	delete: publicProcedure
+	delete: protectedProcedure
 		.input(z.object({ id: z.number() }))
 		.mutation(async ({ input }) => {
 			const db = getDb();

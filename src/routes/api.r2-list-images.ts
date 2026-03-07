@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { requireAuth } from "@/lib/auth.server";
 
-// API route to list all images from R2 storage
+// API route to list all images from R2 storage (admin only)
 // Usage: GET /api/r2-list-images
 // Optional query params:
 //   - prefix: filter by prefix (e.g., "louis-vuitton/")
@@ -43,6 +44,12 @@ export const Route = createFileRoute("/api/r2-list-images")({
 	server: {
 		handlers: {
 			GET: async ({ request }) => {
+				// Require authentication
+				const authError = requireAuth(request);
+				if (authError) {
+					return authError;
+				}
+
 				const url = new URL(request.url);
 				const prefix = url.searchParams.get("prefix") || undefined;
 				const limit = parseInt(url.searchParams.get("limit") || "1000", 10);

@@ -1,8 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ChevronDown, ChevronLeft, ChevronRight, Menu, Search, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Menu, Search, X } from "lucide-react";
 import { useMemo, useRef, useState } from "react";
-import { luxuryBrands, sneakerBrands, estiloUrbanoBrands, gorrasBrands, accesoriosBrands, carterasBrands } from "../data/brands";
+import { luxuryBrands, sneakerBrands, estiloUrbanoBrands, gorrasBrands, accesoriosBrands } from "../data/brands";
 import { useSearch } from "@/components/SearchModal";
 import { useTRPC } from "@/integrations/trpc/react";
 import { getImageUrl } from "@/lib/utils";
@@ -37,7 +37,6 @@ export const Route = createFileRoute("/tienda")({
 
 function TiendaPage() {
 	const [isMenuOpen, setIsMenuOpen] = useState(false);
-	const [isCarterasOpen, setIsCarterasOpen] = useState(true);
 	const carouselRefs = useRef<{ [key: number]: HTMLDivElement | null }>({});
 	const { openSearch } = useSearch();
 	const trpc = useTRPC();
@@ -223,25 +222,6 @@ function TiendaPage() {
 									<li><Link to="/cadenas" className="block hover:text-blue-600 transition-colors uppercase text-sm" onClick={() => setIsMenuOpen(false)}>Cadenas</Link></li>
 									<li><Link to="/pulseras" className="block hover:text-blue-600 transition-colors uppercase text-sm" onClick={() => setIsMenuOpen(false)}>Pulseras</Link></li>
 									<li><Link to="/perfumes" className="block hover:text-blue-600 transition-colors uppercase text-sm" onClick={() => setIsMenuOpen(false)}>Perfumes</Link></li>
-									<li>
-										<button
-											onClick={() => setIsCarterasOpen(!isCarterasOpen)}
-											className="w-full flex items-center justify-between hover:text-blue-600 transition-colors uppercase text-sm font-medium py-1"
-											type="button"
-										>
-											<span>Carteras</span>
-											<ChevronDown className={`w-4 h-4 transition-transform ${isCarterasOpen ? "rotate-180" : ""}`} />
-										</button>
-										{isCarterasOpen && (
-											<ul className="mt-2 ml-4 space-y-2 border-l-2 border-gray-200 pl-3">
-												{carterasBrands.map((brand) => (
-													<li key={brand.path}>
-														<a href={`${brand.path}?category=Carteras`} className="block hover:text-blue-600 transition-colors text-sm" onClick={() => setIsMenuOpen(false)}>{brand.name}</a>
-													</li>
-												))}
-											</ul>
-										)}
-									</li>
 								</ul>
 							</div>
 						</div>
@@ -368,6 +348,11 @@ function TiendaPage() {
 						))}
 					</div>
 				</section>
+
+				{/* Footer */}
+				<footer className="py-8 text-center text-gray-400 text-sm">
+					<p>© {new Date().getFullYear()} Aura Hype. Todos los derechos reservados.</p>
+				</footer>
 			</div>
 		</div>
 	);

@@ -19,8 +19,13 @@ import { Route as ProductProductIdRouteImport } from './routes/product.$productI
 import { Route as ApiR2UploadRouteImport } from './routes/api.r2-upload'
 import { Route as ApiR2ListImagesRouteImport } from './routes/api.r2-list-images'
 import { Route as ApiR2ImageRouteImport } from './routes/api.r2-image'
+import { Route as ApiAdminLogoutRouteImport } from './routes/api.admin-logout'
+import { Route as ApiAdminLoginRouteImport } from './routes/api.admin-login'
+import { Route as ApiAdminAuthCheckRouteImport } from './routes/api.admin-auth-check'
+import { Route as AdminLoginRouteImport } from './routes/admin/login'
 import { Route as BrandsVersaceIndexRouteImport } from './routes/brands/versace/index'
 import { Route as BrandsToryBurchIndexRouteImport } from './routes/brands/tory-burch/index'
+import { Route as BrandsSupremeIndexRouteImport } from './routes/brands/supreme/index'
 import { Route as BrandsRoughplayIndexRouteImport } from './routes/brands/roughplay/index'
 import { Route as BrandsPradaIndexRouteImport } from './routes/brands/prada/index'
 import { Route as BrandsPantallasIndexRouteImport } from './routes/brands/pantallas/index'
@@ -108,6 +113,26 @@ const ApiR2ImageRoute = ApiR2ImageRouteImport.update({
   path: '/api/r2-image',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiAdminLogoutRoute = ApiAdminLogoutRouteImport.update({
+  id: '/api/admin-logout',
+  path: '/api/admin-logout',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAdminLoginRoute = ApiAdminLoginRouteImport.update({
+  id: '/api/admin-login',
+  path: '/api/admin-login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAdminAuthCheckRoute = ApiAdminAuthCheckRouteImport.update({
+  id: '/api/admin-auth-check',
+  path: '/api/admin-auth-check',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminLoginRoute = AdminLoginRouteImport.update({
+  id: '/admin/login',
+  path: '/admin/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BrandsVersaceIndexRoute = BrandsVersaceIndexRouteImport.update({
   id: '/brands/versace/',
   path: '/brands/versace/',
@@ -116,6 +141,11 @@ const BrandsVersaceIndexRoute = BrandsVersaceIndexRouteImport.update({
 const BrandsToryBurchIndexRoute = BrandsToryBurchIndexRouteImport.update({
   id: '/brands/tory-burch/',
   path: '/brands/tory-burch/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BrandsSupremeIndexRoute = BrandsSupremeIndexRouteImport.update({
+  id: '/brands/supreme/',
+  path: '/brands/supreme/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BrandsRoughplayIndexRoute = BrandsRoughplayIndexRouteImport.update({
@@ -308,6 +338,10 @@ export interface FileRoutesByFullPath {
   '/perfumes': typeof PerfumesRoute
   '/pulseras': typeof PulserasRoute
   '/tienda': typeof TiendaRoute
+  '/admin/login': typeof AdminLoginRoute
+  '/api/admin-auth-check': typeof ApiAdminAuthCheckRoute
+  '/api/admin-login': typeof ApiAdminLoginRoute
+  '/api/admin-logout': typeof ApiAdminLogoutRoute
   '/api/r2-image': typeof ApiR2ImageRouteWithChildren
   '/api/r2-list-images': typeof ApiR2ListImagesRoute
   '/api/r2-upload': typeof ApiR2UploadRoute
@@ -349,6 +383,7 @@ export interface FileRoutesByFullPath {
   '/brands/pantallas': typeof BrandsPantallasIndexRoute
   '/brands/prada': typeof BrandsPradaIndexRoute
   '/brands/roughplay': typeof BrandsRoughplayIndexRoute
+  '/brands/supreme': typeof BrandsSupremeIndexRoute
   '/brands/tory-burch': typeof BrandsToryBurchIndexRoute
   '/brands/versace': typeof BrandsVersaceIndexRoute
 }
@@ -358,6 +393,10 @@ export interface FileRoutesByTo {
   '/perfumes': typeof PerfumesRoute
   '/pulseras': typeof PulserasRoute
   '/tienda': typeof TiendaRoute
+  '/admin/login': typeof AdminLoginRoute
+  '/api/admin-auth-check': typeof ApiAdminAuthCheckRoute
+  '/api/admin-login': typeof ApiAdminLoginRoute
+  '/api/admin-logout': typeof ApiAdminLogoutRoute
   '/api/r2-image': typeof ApiR2ImageRouteWithChildren
   '/api/r2-list-images': typeof ApiR2ListImagesRoute
   '/api/r2-upload': typeof ApiR2UploadRoute
@@ -399,6 +438,7 @@ export interface FileRoutesByTo {
   '/brands/pantallas': typeof BrandsPantallasIndexRoute
   '/brands/prada': typeof BrandsPradaIndexRoute
   '/brands/roughplay': typeof BrandsRoughplayIndexRoute
+  '/brands/supreme': typeof BrandsSupremeIndexRoute
   '/brands/tory-burch': typeof BrandsToryBurchIndexRoute
   '/brands/versace': typeof BrandsVersaceIndexRoute
 }
@@ -409,6 +449,10 @@ export interface FileRoutesById {
   '/perfumes': typeof PerfumesRoute
   '/pulseras': typeof PulserasRoute
   '/tienda': typeof TiendaRoute
+  '/admin/login': typeof AdminLoginRoute
+  '/api/admin-auth-check': typeof ApiAdminAuthCheckRoute
+  '/api/admin-login': typeof ApiAdminLoginRoute
+  '/api/admin-logout': typeof ApiAdminLogoutRoute
   '/api/r2-image': typeof ApiR2ImageRouteWithChildren
   '/api/r2-list-images': typeof ApiR2ListImagesRoute
   '/api/r2-upload': typeof ApiR2UploadRoute
@@ -450,6 +494,7 @@ export interface FileRoutesById {
   '/brands/pantallas/': typeof BrandsPantallasIndexRoute
   '/brands/prada/': typeof BrandsPradaIndexRoute
   '/brands/roughplay/': typeof BrandsRoughplayIndexRoute
+  '/brands/supreme/': typeof BrandsSupremeIndexRoute
   '/brands/tory-burch/': typeof BrandsToryBurchIndexRoute
   '/brands/versace/': typeof BrandsVersaceIndexRoute
 }
@@ -461,6 +506,10 @@ export interface FileRouteTypes {
     | '/perfumes'
     | '/pulseras'
     | '/tienda'
+    | '/admin/login'
+    | '/api/admin-auth-check'
+    | '/api/admin-login'
+    | '/api/admin-logout'
     | '/api/r2-image'
     | '/api/r2-list-images'
     | '/api/r2-upload'
@@ -502,6 +551,7 @@ export interface FileRouteTypes {
     | '/brands/pantallas'
     | '/brands/prada'
     | '/brands/roughplay'
+    | '/brands/supreme'
     | '/brands/tory-burch'
     | '/brands/versace'
   fileRoutesByTo: FileRoutesByTo
@@ -511,6 +561,10 @@ export interface FileRouteTypes {
     | '/perfumes'
     | '/pulseras'
     | '/tienda'
+    | '/admin/login'
+    | '/api/admin-auth-check'
+    | '/api/admin-login'
+    | '/api/admin-logout'
     | '/api/r2-image'
     | '/api/r2-list-images'
     | '/api/r2-upload'
@@ -552,6 +606,7 @@ export interface FileRouteTypes {
     | '/brands/pantallas'
     | '/brands/prada'
     | '/brands/roughplay'
+    | '/brands/supreme'
     | '/brands/tory-burch'
     | '/brands/versace'
   id:
@@ -561,6 +616,10 @@ export interface FileRouteTypes {
     | '/perfumes'
     | '/pulseras'
     | '/tienda'
+    | '/admin/login'
+    | '/api/admin-auth-check'
+    | '/api/admin-login'
+    | '/api/admin-logout'
     | '/api/r2-image'
     | '/api/r2-list-images'
     | '/api/r2-upload'
@@ -602,6 +661,7 @@ export interface FileRouteTypes {
     | '/brands/pantallas/'
     | '/brands/prada/'
     | '/brands/roughplay/'
+    | '/brands/supreme/'
     | '/brands/tory-burch/'
     | '/brands/versace/'
   fileRoutesById: FileRoutesById
@@ -612,6 +672,10 @@ export interface RootRouteChildren {
   PerfumesRoute: typeof PerfumesRoute
   PulserasRoute: typeof PulserasRoute
   TiendaRoute: typeof TiendaRoute
+  AdminLoginRoute: typeof AdminLoginRoute
+  ApiAdminAuthCheckRoute: typeof ApiAdminAuthCheckRoute
+  ApiAdminLoginRoute: typeof ApiAdminLoginRoute
+  ApiAdminLogoutRoute: typeof ApiAdminLogoutRoute
   ApiR2ImageRoute: typeof ApiR2ImageRouteWithChildren
   ApiR2ListImagesRoute: typeof ApiR2ListImagesRoute
   ApiR2UploadRoute: typeof ApiR2UploadRoute
@@ -652,6 +716,7 @@ export interface RootRouteChildren {
   BrandsPantallasIndexRoute: typeof BrandsPantallasIndexRoute
   BrandsPradaIndexRoute: typeof BrandsPradaIndexRoute
   BrandsRoughplayIndexRoute: typeof BrandsRoughplayIndexRoute
+  BrandsSupremeIndexRoute: typeof BrandsSupremeIndexRoute
   BrandsToryBurchIndexRoute: typeof BrandsToryBurchIndexRoute
   BrandsVersaceIndexRoute: typeof BrandsVersaceIndexRoute
 }
@@ -728,6 +793,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiR2ImageRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/admin-logout': {
+      id: '/api/admin-logout'
+      path: '/api/admin-logout'
+      fullPath: '/api/admin-logout'
+      preLoaderRoute: typeof ApiAdminLogoutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/admin-login': {
+      id: '/api/admin-login'
+      path: '/api/admin-login'
+      fullPath: '/api/admin-login'
+      preLoaderRoute: typeof ApiAdminLoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/admin-auth-check': {
+      id: '/api/admin-auth-check'
+      path: '/api/admin-auth-check'
+      fullPath: '/api/admin-auth-check'
+      preLoaderRoute: typeof ApiAdminAuthCheckRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/login': {
+      id: '/admin/login'
+      path: '/admin/login'
+      fullPath: '/admin/login'
+      preLoaderRoute: typeof AdminLoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/brands/versace/': {
       id: '/brands/versace/'
       path: '/brands/versace'
@@ -740,6 +833,13 @@ declare module '@tanstack/react-router' {
       path: '/brands/tory-burch'
       fullPath: '/brands/tory-burch'
       preLoaderRoute: typeof BrandsToryBurchIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/brands/supreme/': {
+      id: '/brands/supreme/'
+      path: '/brands/supreme'
+      fullPath: '/brands/supreme'
+      preLoaderRoute: typeof BrandsSupremeIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/brands/roughplay/': {
@@ -1015,6 +1115,10 @@ const rootRouteChildren: RootRouteChildren = {
   PerfumesRoute: PerfumesRoute,
   PulserasRoute: PulserasRoute,
   TiendaRoute: TiendaRoute,
+  AdminLoginRoute: AdminLoginRoute,
+  ApiAdminAuthCheckRoute: ApiAdminAuthCheckRoute,
+  ApiAdminLoginRoute: ApiAdminLoginRoute,
+  ApiAdminLogoutRoute: ApiAdminLogoutRoute,
   ApiR2ImageRoute: ApiR2ImageRouteWithChildren,
   ApiR2ListImagesRoute: ApiR2ListImagesRoute,
   ApiR2UploadRoute: ApiR2UploadRoute,
@@ -1055,6 +1159,7 @@ const rootRouteChildren: RootRouteChildren = {
   BrandsPantallasIndexRoute: BrandsPantallasIndexRoute,
   BrandsPradaIndexRoute: BrandsPradaIndexRoute,
   BrandsRoughplayIndexRoute: BrandsRoughplayIndexRoute,
+  BrandsSupremeIndexRoute: BrandsSupremeIndexRoute,
   BrandsToryBurchIndexRoute: BrandsToryBurchIndexRoute,
   BrandsVersaceIndexRoute: BrandsVersaceIndexRoute,
 }

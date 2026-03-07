@@ -18,6 +18,7 @@ export const luxuryBrands = [
 	{ name: "Hermes Paris", path: "/brands/hermes-paris" },
 	{ name: "Louis Vuitton", path: "/brands/louis-vuitton" },
 	{ name: "Prada", path: "/brands/prada" },
+	{ name: "Supreme", path: "/brands/supreme" },
 	{ name: "Tory Burch", path: "/brands/tory-burch" },
 	{ name: "Versace", path: "/brands/versace" },
 ];
@@ -43,9 +44,7 @@ export const gorrasBrands = [
 ];
 
 export const accesoriosBrands = [
-	{ name: "Correas", path: "/brands/correas" },
 	{ name: "Pantallas", path: "/brands/pantallas" },
-	{ name: "Medias", path: "/brands/medias" },
 ];
 
 export const carterasBrands = [

@@ -5,6 +5,7 @@ import {
 	ProductForm,
 	type ProductFormData,
 } from "@/components/admin/ProductForm";
+import { AuthGuard } from "@/components/admin/AuthGuard";
 import { Button } from "@/components/ui/button";
 import { isCloudflare } from "@/integrations/tanstack-query/root-provider";
 import { useTRPC } from "@/integrations/trpc/react";
@@ -59,24 +60,28 @@ function EditProductPage() {
 
 	if (isLoading) {
 		return (
-			<div className="min-h-screen bg-background flex items-center justify-center">
-				<Loader2 className="h-8 w-8 animate-spin" />
-			</div>
+			<AuthGuard>
+				<div className="min-h-screen bg-background flex items-center justify-center">
+					<Loader2 className="h-8 w-8 animate-spin" />
+				</div>
+			</AuthGuard>
 		);
 	}
 
 	if (!product) {
 		return (
-			<div className="min-h-screen bg-background">
-				<div className="container mx-auto py-8 px-4">
-					<div className="text-center">
-						<h1 className="text-2xl font-bold mb-4">Product not found</h1>
-						<Button asChild>
-							<Link to="/admin/products">Back to Products</Link>
-						</Button>
+			<AuthGuard>
+				<div className="min-h-screen bg-background">
+					<div className="container mx-auto py-8 px-4">
+						<div className="text-center">
+							<h1 className="text-2xl font-bold mb-4">Product not found</h1>
+							<Button asChild>
+								<Link to="/admin/products">Back to Products</Link>
+							</Button>
+						</div>
 					</div>
 				</div>
-			</div>
+			</AuthGuard>
 		);
 	}
 
@@ -94,24 +99,26 @@ function EditProductPage() {
 	};
 
 	return (
-		<div className="min-h-screen bg-background">
-			<div className="container mx-auto py-8 px-4 max-w-2xl">
-				<div className="flex items-center gap-4 mb-8">
-					<Button variant="ghost" size="icon" asChild>
-						<Link to="/admin/products">
-							<ArrowLeft className="h-4 w-4" />
-						</Link>
-					</Button>
-					<h1 className="text-3xl font-bold">Edit Product</h1>
-				</div>
+		<AuthGuard>
+			<div className="min-h-screen bg-background">
+				<div className="container mx-auto py-8 px-4 max-w-2xl">
+					<div className="flex items-center gap-4 mb-8">
+						<Button variant="ghost" size="icon" asChild>
+							<Link to="/admin/products">
+								<ArrowLeft className="h-4 w-4" />
+							</Link>
+						</Button>
+						<h1 className="text-3xl font-bold">Edit Product</h1>
+					</div>
 
-				<ProductForm
-					initialData={initialData}
-					onSubmit={handleSubmit}
-					isLoading={isPending}
-					submitLabel="Update Product"
-				/>
+					<ProductForm
+						initialData={initialData}
+						onSubmit={handleSubmit}
+						isLoading={isPending}
+						submitLabel="Update Product"
+					/>
+				</div>
 			</div>
-		</div>
+		</AuthGuard>
 	);
 }

@@ -2,7 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ChevronLeft, ChevronRight, Menu, Search, X } from "lucide-react";
 import { useEffect, useState } from "react";
-import { luxuryBrands, sneakerBrands } from "@/data/brands";
+import { luxuryBrands, sneakerBrands, estiloUrbanoBrands, gorrasBrands, accesoriosBrands } from "@/data/brands";
 import { useSearch } from "@/components/SearchModal";
 import { useTRPC } from "@/integrations/trpc/react";
 import { isCloudflare } from "@/integrations/tanstack-query/root-provider";
@@ -101,7 +101,7 @@ function ProductDetailPage() {
 						</button>
 						<div className="p-6 pt-16">
 							<div className="mb-8">
-								<h2 className="text-xl font-bold mb-4 uppercase tracking-wide">Sneakers</h2>
+								<h2 className="text-xl font-bold mb-4 uppercase tracking-wide">Zapatos</h2>
 								<ul className="space-y-3">
 									{sneakerBrands.map((brand) => (
 										<li key={brand.path}>
@@ -111,13 +111,46 @@ function ProductDetailPage() {
 								</ul>
 							</div>
 							<div className="mb-8">
-								<h2 className="text-xl font-bold mb-4 uppercase tracking-wide">Luxury Brands</h2>
+								<h2 className="text-xl font-bold mb-4 uppercase tracking-wide">Marcas de Lujo</h2>
 								<ul className="space-y-3">
 									{luxuryBrands.map((brand) => (
 										<li key={brand.path}>
 											<Link to={brand.path} className="block hover:text-blue-600 transition-colors uppercase text-sm" onClick={() => setIsMenuOpen(false)}>{brand.name}</Link>
 										</li>
 									))}
+								</ul>
+							</div>
+							<div className="mb-8">
+								<h2 className="text-xl font-bold mb-4 uppercase tracking-wide">Estilo Urbano</h2>
+								<ul className="space-y-3">
+									{estiloUrbanoBrands.map((brand) => (
+										<li key={brand.path}>
+											<Link to={brand.path} className="block hover:text-blue-600 transition-colors uppercase text-sm" onClick={() => setIsMenuOpen(false)}>{brand.name}</Link>
+										</li>
+									))}
+								</ul>
+							</div>
+							<div className="mb-8">
+								<h2 className="text-xl font-bold mb-4 uppercase tracking-wide">Gorras</h2>
+								<ul className="space-y-3">
+									{gorrasBrands.map((brand) => (
+										<li key={brand.path}>
+											<Link to={brand.path} className="block hover:text-blue-600 transition-colors uppercase text-sm" onClick={() => setIsMenuOpen(false)}>{brand.name}</Link>
+										</li>
+									))}
+								</ul>
+							</div>
+							<div className="mb-8">
+								<h2 className="text-xl font-bold mb-4 uppercase tracking-wide">Accesorios</h2>
+								<ul className="space-y-3">
+									{accesoriosBrands.map((brand) => (
+										<li key={brand.path}>
+											<Link to={brand.path} className="block hover:text-blue-600 transition-colors uppercase text-sm" onClick={() => setIsMenuOpen(false)}>{brand.name}</Link>
+										</li>
+									))}
+									<li><Link to="/cadenas" className="block hover:text-blue-600 transition-colors uppercase text-sm" onClick={() => setIsMenuOpen(false)}>Cadenas</Link></li>
+									<li><Link to="/pulseras" className="block hover:text-blue-600 transition-colors uppercase text-sm" onClick={() => setIsMenuOpen(false)}>Pulseras</Link></li>
+									<li><Link to="/perfumes" className="block hover:text-blue-600 transition-colors uppercase text-sm" onClick={() => setIsMenuOpen(false)}>Perfumes</Link></li>
 								</ul>
 							</div>
 						</div>

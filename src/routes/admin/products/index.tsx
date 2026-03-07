@@ -1,6 +1,7 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, Check, Plus } from "lucide-react";
+import { AuthGuard } from "@/components/admin/AuthGuard";
 import { useState } from "react";
 import { ProductTable } from "@/components/admin/ProductTable";
 import { Button } from "@/components/ui/button";
@@ -108,6 +109,7 @@ function ProductsPage() {
 		selectedTags.length > 0;
 
 	return (
+		<AuthGuard>
 		<div className="min-h-screen bg-background">
 			<div className="container mx-auto py-8 px-4">
 				<div className="flex items-center gap-4 mb-8">
@@ -302,5 +304,6 @@ function ProductsPage() {
 				</Card>
 			</div>
 		</div>
+		</AuthGuard>
 	);
 }

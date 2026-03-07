@@ -5,6 +5,7 @@ import {
 	ProductForm,
 	type ProductFormData,
 } from "@/components/admin/ProductForm";
+import { AuthGuard } from "@/components/admin/AuthGuard";
 import { Button } from "@/components/ui/button";
 import { useTRPC } from "@/integrations/trpc/react";
 
@@ -42,23 +43,25 @@ function NewProductPage() {
 	};
 
 	return (
-		<div className="min-h-screen bg-background">
-			<div className="container mx-auto py-8 px-4 max-w-2xl">
-				<div className="flex items-center gap-4 mb-8">
-					<Button variant="ghost" size="icon" asChild>
-						<Link to="/admin/products">
-							<ArrowLeft className="h-4 w-4" />
-						</Link>
-					</Button>
-					<h1 className="text-3xl font-bold">New Product</h1>
-				</div>
+		<AuthGuard>
+			<div className="min-h-screen bg-background">
+				<div className="container mx-auto py-8 px-4 max-w-2xl">
+					<div className="flex items-center gap-4 mb-8">
+						<Button variant="ghost" size="icon" asChild>
+							<Link to="/admin/products">
+								<ArrowLeft className="h-4 w-4" />
+							</Link>
+						</Button>
+						<h1 className="text-3xl font-bold">New Product</h1>
+					</div>
 
-				<ProductForm
-					onSubmit={handleSubmit}
-					isLoading={isPending}
-					submitLabel="Create Product"
-				/>
+					<ProductForm
+						onSubmit={handleSubmit}
+						isLoading={isPending}
+						submitLabel="Create Product"
+					/>
+				</div>
 			</div>
-		</div>
+		</AuthGuard>
 	);
 }
